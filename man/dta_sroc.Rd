@@ -13,6 +13,7 @@ dta_sroc(
   pred = NULL,
   curve = TRUE,
   point = TRUE,
+  auc.fill = NULL,
   labels = FALSE,
   group = NULL,
   group.suffix = " studies",
@@ -68,6 +69,10 @@ the summary point alone.}
 \item{point}{Draw the pooled summary point? (default TRUE). With
 \code{FALSE}, together with \code{curve = FALSE}, \code{ci = FALSE}, \code{pred = FALSE} and
 \code{summary = FALSE}, only the study estimates are plotted.}
+
+\item{auc.fill}{Fill colour for the area under the pooled sROC curve
+(the AUC), drawn translucent under every other layer. Default \code{NULL}:
+no shading.}
 
 \item{labels}{Logical. Print study labels next to each triangle?
 (default FALSE).  Labels are drawn on top of the panel and are allowed

@@ -41,6 +41,9 @@
 #' @param point       Draw the pooled summary point? (default TRUE). With
 #'   `FALSE`, together with `curve = FALSE`, `ci = FALSE`, `pred = FALSE` and
 #'   `summary = FALSE`, only the study estimates are plotted.
+#' @param auc.fill    Fill colour for the area under the pooled sROC curve
+#'   (the AUC), drawn translucent under every other layer. Default `NULL`:
+#'   no shading.
 #' @param labels      Logical. Print study labels next to each triangle?
 #'   (default FALSE).  Labels are drawn on top of the panel and are allowed
 #'   to overlap each other and the sROC curve -- they never reposition the
@@ -139,6 +142,7 @@ dta_sroc <- function(fit,
                      pred  = NULL,
                      curve = TRUE,
                      point = TRUE,
+                     auc.fill = NULL,
                      labels = FALSE,
                      group  = NULL,
                      group.suffix = " studies",
@@ -438,6 +442,13 @@ dta_sroc <- function(fit,
   }
 
   pooled_layer <- !(length(grp_lv) && !isTRUE(group.pooled))
+  if (pooled_layer && isTRUE(draw_curve) && !is.null(auc.fill)) {
+    p$layers <- c(ggplot2::geom_ribbon(data = curve,
+                                       ggplot2::aes(x = fpr, ymin = 0, ymax = tpr),
+                                       fill = auc.fill, alpha = 0.28,
+                                       inherit.aes = FALSE),
+                  p$layers)
+  }
   if (pooled_layer && isTRUE(draw_curve)) p <- p +
     ggplot2::geom_line(data = curve,
                        ggplot2::aes(x = fpr, y = tpr),
