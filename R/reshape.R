@@ -42,6 +42,7 @@ dta_reshape <- function(data,
                         studlab = "studlab",
                         extra   = NULL) {
   stopifnot(is.data.frame(data))
+  data <- as.data.frame(data)   # tibbles (read_excel) recycle differently
   req <- c(tp, fp, fn, tn, studlab)
   miss <- setdiff(req, names(data))
   if (length(miss)) {
@@ -124,6 +125,7 @@ dta_reshape_pairwise <- function(data,
                                  studlab      = NULL,
                                  test_var     = "test") {
   stopifnot(is.data.frame(data))
+  data <- as.data.frame(data)   # tibbles (read_excel) recycle differently
   need <- c(tp.e, fp.e, fn.e, tn.e, tp.c, fp.c, fn.c, tn.c)
   if (is.null(studlab)) need <- c(need, author, year) else need <- c(need, studlab)
   miss <- setdiff(need, names(data))

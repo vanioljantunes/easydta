@@ -47,7 +47,7 @@
 #' print(fit)
 #' @export
 dta_fit_single <- function(data, nAGQ = 1L, wide = NA, conf = 0.95, ...) {
-  long <- data
+  long <- as.data.frame(data)   # tibbles (read_excel) recycle differently
   if (is.na(wide)) {
     wide <- !all(c("sens", "spec", "true", "n") %in% names(long))
   }
@@ -325,6 +325,7 @@ dta_compare_tests <- function(data,
                               conf = 0.95) {
   variance <- match.arg(variance)
   stopifnot(is.data.frame(data))
+  data <- as.data.frame(data)   # tibbles (read_excel) recycle differently
   if (missing(test_var) || is.null(test_var)) {
     stop("`test_var` is required (the column carrying the test type).")
   }
