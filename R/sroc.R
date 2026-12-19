@@ -35,6 +35,12 @@
 #'   in the plain plot, not in the subgroup figure; pass `TRUE` / `FALSE` to
 #'   force; drawn
 #'   as a red dotted loop to distinguish it from the dashed CI region).
+#' @param curve       Draw the pooled sROC curve? (default TRUE). With
+#'   `FALSE` the curve and its legend row are left out, for example to show
+#'   the summary point alone.
+#' @param point       Draw the pooled summary point? (default TRUE). With
+#'   `FALSE`, together with `curve = FALSE`, `ci = FALSE`, `pred = FALSE` and
+#'   `summary = FALSE`, only the study estimates are plotted.
 #' @param labels      Logical. Print study labels next to each triangle?
 #'   (default FALSE).  Labels are drawn on top of the panel and are allowed
 #'   to overlap each other and the sROC curve -- they never reposition the
@@ -131,6 +137,8 @@ dta_sroc <- function(fit,
                      population = "population",
                      ci    = TRUE,
                      pred  = NULL,
+                     curve = TRUE,
+                     point = TRUE,
                      labels = FALSE,
                      group  = NULL,
                      group.suffix = " studies",
@@ -163,6 +171,7 @@ dta_sroc <- function(fit,
   stopifnot(inherits(fit, "dta_single"))
   legend.pos   <- match.arg(legend.pos)
   legend.style <- match.arg(legend.style)
+  draw_curve <- isTRUE(curve)   # `curve` is reused below for the curve data
   group.table.style <- match.arg(group.table.style)
   f <- .fixed_se_sp(fit$fit)
   Psi <- fit$Psi
@@ -377,6 +386,13 @@ dta_sroc <- function(fit,
     lg_lwd <- c(rep(NA, n_pt), 0.6, 0.5, NA)
     lg_size <- c(rep(2.4, n_pt), NA, NA, 3)
   }
+  # Drop the rows of layers that are not drawn.
+  lg_drop <- (!draw_curve & legend_text == "sROC curve") |
+             (!isTRUE(ci) & legend_text == "95% CI region") |
+             (!point & legend_text == "Summary point")
+  legend_text <- legend_text[!lg_drop]; lg_pch <- lg_pch[!lg_drop]
+  lg_lty <- lg_lty[!lg_drop]; lg_col <- lg_col[!lg_drop]
+  lg_lwd <- lg_lwd[!lg_drop]; lg_size <- lg_size[!lg_drop]
   n_lg <- length(legend_text)
 
   # Legend box geometry, then anchored by `legend.pos`: away from the
@@ -422,7 +438,7 @@ dta_sroc <- function(fit,
   }
 
   pooled_layer <- !(length(grp_lv) && !isTRUE(group.pooled))
-  if (pooled_layer) p <- p +
+  if (pooled_layer && isTRUE(draw_curve)) p <- p +
     ggplot2::geom_line(data = curve,
                        ggplot2::aes(x = fpr, y = tpr),
                        colour = "black",
@@ -433,7 +449,7 @@ dta_sroc <- function(fit,
                         ggplot2::aes(x = fpr, y = tpr),
                         shape = 0, size = 2.4, colour = "black",
                         show.legend = FALSE)
-  if (pooled_layer) p <- p +
+  if (pooled_layer && isTRUE(point)) p <- p +
     ggplot2::geom_point(data = summary_pt,
                         ggplot2::aes(x = fpr, y = tpr),
                         shape = 16, size = 3.5, colour = "black")

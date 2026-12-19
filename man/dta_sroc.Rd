@@ -11,6 +11,8 @@ dta_sroc(
   population = "population",
   ci = TRUE,
   pred = NULL,
+  curve = TRUE,
+  point = TRUE,
   labels = FALSE,
   group = NULL,
   group.suffix = " studies",
@@ -58,6 +60,14 @@ dta_sroc(
 in the plain plot, not in the subgroup figure; pass \code{TRUE} / \code{FALSE} to
 force; drawn
 as a red dotted loop to distinguish it from the dashed CI region).}
+
+\item{curve}{Draw the pooled sROC curve? (default TRUE). With
+\code{FALSE} the curve and its legend row are left out, for example to show
+the summary point alone.}
+
+\item{point}{Draw the pooled summary point? (default TRUE). With
+\code{FALSE}, together with \code{curve = FALSE}, \code{ci = FALSE}, \code{pred = FALSE} and
+\code{summary = FALSE}, only the study estimates are plotted.}
 
 \item{labels}{Logical. Print study labels next to each triangle?
 (default FALSE).  Labels are drawn on top of the panel and are allowed
