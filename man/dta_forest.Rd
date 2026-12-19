@@ -15,7 +15,8 @@ dta_forest(
   subgroup = NULL,
   test.subgroup = TRUE,
   columns = NULL,
-  overall = TRUE
+  overall = TRUE,
+  which = c("both", "sens", "spec")
 )
 }
 \arguments{
@@ -64,6 +65,10 @@ are the headers. A column named \code{Study} replaces the displayed label.}
 \item{overall}{Logical. \code{FALSE} drops the overall pooled row, its
 reference line and the I-squared row, for forests whose subgroups
 should not be pooled together. Default \code{TRUE}.}
+
+\item{which}{Which accuracy panels to draw: \code{"both"} (default),
+\code{"sens"} (sensitivity only) or \code{"spec"} (specificity only). The study
+label and 2x2 count columns are always drawn.}
 }
 \value{
 A gtable object drawn on the current device.

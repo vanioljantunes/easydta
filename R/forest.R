@@ -67,6 +67,9 @@
 #'   type and cutoff). One row per study, matched by a `studlab` column when
 #'   present, otherwise in the order of the studies in `fit`. Column names
 #'   are the headers. A column named `Study` replaces the displayed label.
+#' @param which Which accuracy panels to draw: `"both"` (default),
+#'   `"sens"` (sensitivity only) or `"spec"` (specificity only). The study
+#'   label and 2x2 count columns are always drawn.
 #' @param overall Logical. `FALSE` drops the overall pooled row, its
 #'   reference line and the I-squared row, for forests whose subgroups
 #'   should not be pooled together. Default `TRUE`.
@@ -81,7 +84,9 @@ dta_forest <- function(fit, test, conf = 0.95, digits = 2,
                        just = c("center", "left", "right"),
                        title = NULL, legend = NULL,
                        subgroup = NULL, test.subgroup = TRUE,
-                       columns = NULL, overall = TRUE) {
+                       columns = NULL, overall = TRUE,
+                       which = c("both", "sens", "spec")) {
+  which <- match.arg(which)
   test_sym <- substitute(test)
   just     <- match.arg(just)
   val_x    <- switch(just, center = 0.5, left = 0.05, right = 0.95)
@@ -401,10 +406,18 @@ dta_forest <- function(fit, test, conf = 0.95, digits = 2,
   content_h     <- grid::unit(ylim_extent * row_in, "inches") +
                    grid::unit(axis_pad_in, "inches")
 
+  panels <- switch(which,
+    both = list(p_labels, p_se, p_se_txt, p_sp, p_sp_txt),
+    sens = list(p_labels, p_se, p_se_txt),
+    spec = list(p_labels, p_sp, p_sp_txt))
+  panel_w <- switch(which,
+    both = c(label_w_in, 1.8, 1.6, 1.8, 1.6),
+    sens = c(label_w_in, 1.8, 1.6),
+    spec = c(label_w_in, 1.8, 1.6))
   main <- gridExtra::arrangeGrob(
-    p_labels, p_se, p_se_txt, p_sp, p_sp_txt,
-    ncol = 5,
-    widths = c(label_w_in, 1.8, 1.6, 1.8, 1.6),
+    grobs = panels,
+    ncol = length(panels),
+    widths = panel_w,
     padding = grid::unit(0, "line")
   )
 
