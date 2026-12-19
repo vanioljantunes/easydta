@@ -95,8 +95,9 @@
 #'   by level (like `shapes`).  Defaults to a colour-blind-safe palette so
 #'   grouped points differ by colour as well as symbol; ignored when `group`
 #'   is `NULL`.
-#' @param legend.pos  Where the symbol legend box sits: `"bottom"` (bottom
-#'   centre, the default), `"bottomleft"`, or `"topright"`.
+#' @param legend.pos  Where the symbol legend box sits: `"bottomleft"` (the
+#'   default, opposite the summary box at bottom right), `"bottom"` (bottom
+#'   centre), or `"topright"`.
 #' @param legend.style `"auto"` (the default) draws the compact borderless
 #'   coloured legend when `group` is given and the full boxed legend
 #'   otherwise; `"box"` forces the boxed legend (group rows included);
@@ -136,7 +137,7 @@ dta_sroc <- function(fit,
                      shapes = c(1, 0, 5, 6, 4),
                      colors = c("#0072B2", "#D55E00", "#009E73",
                                 "#CC79A7", "#E69F00"),
-                     legend.pos = c("bottom", "bottomleft", "topright"),
+                     legend.pos = c("bottomleft", "bottom", "topright"),
                      legend.style = c("auto", "box", "compact", "none"),
                      title.size = 11,
                      auc   = TRUE,

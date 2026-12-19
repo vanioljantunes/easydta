@@ -16,7 +16,7 @@ dta_sroc(
   group.suffix = " studies",
   shapes = c(1, 0, 5, 6, 4),
   colors = c("#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00"),
-  legend.pos = c("bottom", "bottomleft", "topright"),
+  legend.pos = c("bottomleft", "bottom", "topright"),
   legend.style = c("auto", "box", "compact", "none"),
   title.size = 11,
   auc = TRUE,
@@ -85,8 +85,9 @@ by level (like \code{shapes}).  Defaults to a colour-blind-safe palette so
 grouped points differ by colour as well as symbol; ignored when \code{group}
 is \code{NULL}.}
 
-\item{legend.pos}{Where the symbol legend box sits: \code{"bottom"} (bottom
-centre, the default), \code{"bottomleft"}, or \code{"topright"}.}
+\item{legend.pos}{Where the symbol legend box sits: \code{"bottomleft"} (the
+default, opposite the summary box at bottom right), \code{"bottom"} (bottom
+centre), or \code{"topright"}.}
 
 \item{legend.style}{\code{"auto"} (the default) draws the compact borderless
 coloured legend when \code{group} is given and the full boxed legend
